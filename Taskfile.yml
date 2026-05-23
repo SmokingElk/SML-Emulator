@@ -1,0 +1,13 @@
+version: "3"
+
+vars:
+  DYNAMIC_LIB_PATH: "./dll"
+
+tasks:
+  build:
+    - go build -o app.out ./cmd/test-app/main.go
+
+  run:
+    deps: [build]
+    cmds:
+      - DYLD_LIBRARY_PATH="{{.DYNAMIC_LIB_PATH}}" ./app.out
